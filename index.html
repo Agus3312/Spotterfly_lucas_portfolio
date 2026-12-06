@@ -80,24 +80,18 @@ nav a:hover::after{transform:scaleX(1)}
 
 /* RUNWAY SCROLLBAR */
 html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
-.rw{position:fixed;top:14px;bottom:14px;right:8px;width:18px;opacity:.42;transition:opacity .5s ease;z-index:30;border-radius:3px;cursor:grab;touch-action:none;
+.rw{position:fixed;top:14px;bottom:14px;right:8px;width:28px;z-index:30;cursor:grab;touch-action:none;opacity:.5;transition:opacity .5s ease;
  background:
-  linear-gradient(#fff,#fff) center/2px 0 no-repeat,
-  repeating-linear-gradient(to bottom,rgba(255,255,255,.85) 0 12px,transparent 12px 26px) center 30px/2px calc(100% - 60px) no-repeat,
-  #2b2e33;
- box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 2px 10px rgba(0,0,0,.18)}
-.rw::before,.rw::after{content:"";position:absolute;left:5px;right:5px;height:16px;background:repeating-linear-gradient(to right,rgba(255,255,255,.9) 0 2px,transparent 2px 4px)}
-.rw::before{top:6px}.rw::after{bottom:6px}
+  repeating-linear-gradient(to bottom,transparent 0 3px,#eceae4 3px 7px,transparent 7px 11px) 4px 0/3px 100% no-repeat,
+  repeating-linear-gradient(to bottom,transparent 0 3px,#eceae4 3px 7px,transparent 7px 11px) calc(100% - 4px) 0/3px 100% no-repeat,
+  #1c1916;
+ border-radius:2px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .rw:active{cursor:grabbing}
-.rw:hover,.rw:active,.rw.awake{opacity:.95}
-.rw .lt{position:absolute;inset:0;pointer-events:none;border-radius:3px;
- background:radial-gradient(circle,var(--lc) 0 1.4px,transparent 2px) 1px 0/4px 26px repeat-y,radial-gradient(circle,var(--lc) 0 1.4px,transparent 2px) calc(100% - 1px) 0/4px 26px repeat-y}
-.rw .lt.off{--lc:#5d6168}
-.rw .lt.on{--lc:#ffd27a;filter:drop-shadow(0 0 2px #ffb43a) drop-shadow(0 0 5px rgba(255,180,58,.6));clip-path:inset(0 0 100% 0);opacity:.0;transition:clip-path 1.1s cubic-bezier(.65,0,.35,1),opacity .4s ease}
-@keyframes runlights{50%{opacity:.72}}
-.rw .pl{position:absolute;left:50%;top:0;width:30px;height:35px;margin-left:-15px;will-change:transform;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));transition:scale .3s var(--ease)}
-.rw:hover .pl{scale:1.12}
-@media(max-width:760px){.rw{width:10px;right:3px;top:70px;bottom:20px}.rw .pl{width:20px;height:23px;margin-left:-10px}nav .links{gap:12px}}
+.rw:hover,.rw:active,.rw.awake{opacity:1}
+.rw .pl{position:absolute;left:9px;right:9px;top:0;height:34px;border:1.5px solid #e8a33a;border-radius:1px;background:rgba(232,163,58,.18);will-change:transform}
+.rw .pl::after{content:attr(data-n);position:absolute;right:calc(100% + 14px);top:50%;translate:0 -50%;font:500 11px/1 Inter,sans-serif;letter-spacing:.12em;color:var(--ink);background:var(--bg);padding:5px 7px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);white-space:nowrap;opacity:0;transition:opacity .3s ease;pointer-events:none;font-variant-numeric:tabular-nums}
+.rw:hover .pl::after,.rw:active .pl::after,.rw.awake .pl::after{opacity:1}
+@media(max-width:760px){.rw{width:12px;right:3px;top:70px;bottom:20px;background-size:2px 100%,2px 100%,auto;background-position:2px 0,calc(100% - 2px) 0,0 0}.rw .pl{left:4px;right:4px;height:22px;border-width:1px}.rw .pl::after{display:none}nav .links{gap:12px}}
 
 /* VIEWFINDER */
 .vf{position:fixed;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:40;pointer-events:none;opacity:0;transition:opacity .25s ease,width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease)}
@@ -247,7 +241,7 @@ footer .dev a:focus-visible{outline:2px solid #e8a33a;outline-offset:2px}
  .reveal,.grid .ph.reveal{opacity:1;transform:none;transition:none}
  .name .line,.cut,.tag{translate:none;scale:none}
  .ticker .tr{animation:none}
- body,.rw .lt.on{transition:none;animation:none}
+ body{transition:none;animation:none}
  footer .dl::before{animation:none}
  .vf,.flash{display:none}
 }
@@ -259,7 +253,7 @@ footer .dev a:focus-visible{outline:2px solid #e8a33a;outline-offset:2px}
   <a href="#top" class="brand"><img class="logo" src="img/lucas-logo.webp" width="80" height="80" alt="">Spotterfly</a>
   <div class="links"><a href="#trabajo">Trabajo</a><a href="#sobre-mi">Sobre mí</a><a href="#reservas" class="nr">Reservas</a><a href="#contacto">Contacto</a></div>
 </nav>
-<div class="rw" role="scrollbar" aria-label="Progreso de la página" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="-1"><span class="lt off"></span><span class="lt on"></span><svg class="pl" viewBox="0 0 40 46" aria-hidden="true"><g fill="#f3f3f1" stroke="#9aa0a8" stroke-width=".6" stroke-linejoin="round"><path d="M18 25 1 16.5v3L18 31zM22 25l17-8.5v3L22 31z"/><path d="M18 6.5 10.5 2v2.4L18 9.5zM22 6.5 29.5 2v2.4L22 9.5z"/><path d="M18 3.5C18 2 19 1 20 1s2 1 2 2.5V40c0 2.6-.9 4.8-2 4.8s-2-2.2-2-4.8z"/></g><rect x="7.6" y="21" width="3" height="6" rx="1.3" fill="#c7ccd3"/><rect x="29.4" y="21" width="3" height="6" rx="1.3" fill="#c7ccd3"/><path d="M18.9 40.5h2.2l-1.1 2z" fill="#2c3440"/><path d="M20 1.4v5" stroke="#3d7fd4" stroke-width="1.2"/></svg></div>
+<div class="rw" role="scrollbar" aria-label="Progreso de la página" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="-1"><span class="pl" data-n="01 / 36"></span></div>
 
 <header class="hero" id="top">
   <h1 class="name" aria-label="Lucas Alaniz">
@@ -366,7 +360,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const root=document.documentElement,rw=document.querySelector('.rw'),pl=rw.querySelector('.pl');
 let rwt;addEventListener('scroll',()=>{rw.classList.add('awake');clearTimeout(rwt);rwt=setTimeout(()=>rw.classList.remove('awake'),1100)},{passive:true});
 const max=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
-const place=()=>{const p=Math.min(1,Math.max(0,scrollY/max()));const h=rw.clientHeight-pl.clientHeight;pl.style.transform=`translateY(${(p*h).toFixed(1)}px)`;rw.setAttribute('aria-valuenow',Math.round(p*100))};
+const place=()=>{const p=Math.min(1,Math.max(0,scrollY/max()));const h=rw.clientHeight-pl.clientHeight;pl.style.transform=`translateY(${(p*h).toFixed(1)}px)`;rw.setAttribute('aria-valuenow',Math.round(p*100));pl.dataset.n=String(1+Math.round(p*35)).padStart(2,'0')+' / 36'};
 const drag=e=>{const r=rw.getBoundingClientRect();const p=Math.min(1,Math.max(0,(e.clientY-r.top-pl.clientHeight/2)/(r.height-pl.clientHeight)));root.style.scrollBehavior='auto';scrollTo(0,p*max());root.style.scrollBehavior=''};
 rw.addEventListener('pointerdown',e=>{rw.setPointerCapture(e.pointerId);drag(e);rw.onpointermove=drag});
 rw.addEventListener('pointerup',()=>rw.onpointermove=null);
