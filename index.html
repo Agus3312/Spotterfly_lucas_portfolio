@@ -140,6 +140,46 @@ h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(44px,8vw,
 @media(max-width:760px){.lb .ar{display:none}.lb .stage{padding:0 8px}.lb .info{flex-direction:column;align-items:flex-start}.lb .th button{width:52px;height:36px}}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end}
 .about p{font-size:clamp(17px,1.6vw,22px);line-height:1.55;max-width:34em;color:var(--body)}
+.plan{border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.plan .ph-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.plan h2{margin:0}
+.plan .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.plan .kick::before{content:"✈";color:#e8a33a}
+.plan .stp{font-size:13px;letter-spacing:.18em;color:var(--mute);font-variant-numeric:tabular-nums;min-width:180px}
+.plan .stp b{color:var(--ink);font-weight:500}
+.plan .bar{height:1px;background:color-mix(in srgb,var(--ink) 15%,transparent);margin-top:12px;position:relative;overflow:hidden}
+.plan .bar i{position:absolute;inset:0;background:#e8a33a;transform-origin:left;scale:var(--pr,.333) 1;transition:scale .6s var(--ease)}
+.plan .vw{overflow:hidden}
+.plan .tr{display:flex;transition:translate .7s var(--ease);translate:calc(var(--st,0)*-100%) 0}
+.plan .sp{flex:0 0 100%;min-width:0;padding-right:4px;transition:opacity .5s ease}
+.plan .sp[aria-hidden=true]{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .7s}
+.plan .q{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+.plan .opts{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.plan .op{background:none;border:0;padding:4px 0;cursor:pointer;font:400 clamp(34px,5.4vw,76px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 34%,transparent);text-align:left;position:relative;transition:color .35s ease}
+.plan .op::after{content:"";position:absolute;left:0;bottom:2px;height:3px;width:100%;background:#e8a33a;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.plan .op:hover,.plan .op:focus-visible{color:var(--ink);outline:0}
+.plan .op[aria-pressed=true]{color:var(--ink)}.plan .op[aria-pressed=true]::after{transform:scaleX(1)}
+.plan .op sup{font:500 12px Inter,sans-serif;letter-spacing:.14em;color:var(--mute);vertical-align:top;margin-left:10px;position:relative;top:.9em}
+.plan .flds{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);max-width:900px}
+.plan .flds .w{grid-column:1/-1}
+.plan label>span{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.plan input,.plan textarea{width:100%;background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:0;color:var(--ink);font:400 clamp(22px,2.4vw,32px) Inter,sans-serif;letter-spacing:-.01em;padding:6px 0 12px;outline:0;transition:border-color .3s}
+.plan textarea{font-size:clamp(17px,1.6vw,20px);resize:none;min-height:3.4em;line-height:1.5}
+.plan input::placeholder,.plan textarea::placeholder{color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.plan input:focus,.plan textarea:focus{border-bottom-color:#e8a33a}
+.plan .bad{border-bottom-color:#c8552d!important}
+.plan .nav2{display:flex;align-items:center;gap:36px;margin-top:clamp(36px,5vw,56px)}
+.plan .lk{background:none;border:0;padding:8px 0;cursor:pointer;font:500 13px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);position:relative}
+.plan .lk::after{content:"";position:absolute;left:0;bottom:2px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.plan .lk:hover::after{transform:scaleX(1)}
+.plan .lk.bk{color:var(--mute)}
+.plan .go{background:none;border:0;padding:0;cursor:pointer;font:400 clamp(44px,7vw,96px)/1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:.25em;transition:color .3s}
+.plan .go i{font-style:normal;display:inline-block;transition:translate .5s var(--ease),rotate .5s var(--ease);font-size:.6em}
+.plan .go:hover{color:#e8a33a}.plan .go:hover i{translate:.25em -.25em;rotate:-12deg}
+.plan .lk:focus-visible,.plan .go:focus-visible{outline:2px solid #e8a33a;outline-offset:4px}
+.plan .note{font-size:13px;color:var(--mute);margin-top:18px;min-height:1.2em}
+.plan .note.e{color:#c8552d}
+@media(max-width:760px){nav .nr{display:none}.plan .flds{grid-template-columns:1fr}.plan .stp{min-width:0;width:100%}}
 .contact{background:var(--deep);color:var(--deep-ink)}
 .contact h2 a{border-bottom:3px solid currentColor}
 .contact .row{display:flex;gap:32px;flex-wrap:wrap;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
@@ -187,7 +227,7 @@ footer .dev a:focus-visible{outline:2px solid #e8a33a;outline-offset:2px}
 
 <nav>
   <a href="#top" class="brand"><img class="logo" src="img/lucas-logo.webp" width="80" height="80" alt="">Spotterfly</a>
-  <div class="links"><a href="#trabajo">Trabajo</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></div>
+  <div class="links"><a href="#trabajo">Trabajo</a><a href="#sobre-mi">Sobre mí</a><a href="#reservas" class="nr">Reservas</a><a href="#contacto">Contacto</a></div>
 </nav>
 <div class="rw" role="scrollbar" aria-label="Progreso de la página" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="-1"><span class="lt off"></span><span class="lt on"></span><svg class="pl" viewBox="0 0 40 46" aria-hidden="true"><g fill="#f3f3f1" stroke="#9aa0a8" stroke-width=".6" stroke-linejoin="round"><path d="M18 25 1 16.5v3L18 31zM22 25l17-8.5v3L22 31z"/><path d="M18 6.5 10.5 2v2.4L18 9.5zM22 6.5 29.5 2v2.4L22 9.5z"/><path d="M18 3.5C18 2 19 1 20 1s2 1 2 2.5V40c0 2.6-.9 4.8-2 4.8s-2-2.2-2-4.8z"/></g><rect x="7.6" y="21" width="3" height="6" rx="1.3" fill="#c7ccd3"/><rect x="29.4" y="21" width="3" height="6" rx="1.3" fill="#c7ccd3"/><path d="M18.9 40.5h2.2l-1.1 2z" fill="#2c3440"/><path d="M20 1.4v5" stroke="#3d7fd4" stroke-width="1.2"/></svg></div>
 
@@ -234,6 +274,43 @@ footer .dev a:focus-visible{outline:2px solid #e8a33a;outline-offset:2px}
     <h2 class="reveal" style="margin:0">Sobre mí</h2>
     <p class="reveal">Los aviones me acompañan desde chico. Hoy estoy a pocos pasos de convertirme en piloto y, mientras tanto, los sigo desde tierra con la cámara. Cada foto de esta galería está hecha con el mismo amor que me llevó a querer volar.</p>
   </div>
+</section>
+
+<section class="plan" id="reservas" aria-labelledby="plan-t">
+  <div class="ph-h">
+    <div><p class="kick reveal">Reservá una sesión</p><h2 class="reveal" id="plan-t">Plan de vuelo</h2></div>
+    <div class="stp reveal" aria-live="polite"><span class="sn"><b>01</b> / 03</span><div class="bar"><i></i></div></div>
+  </div>
+  <form class="vw" novalidate>
+    <div class="tr">
+      <fieldset class="sp" data-s="0" style="border:0;padding:0;margin:0">
+        <legend class="q">¿Qué vamos a fotografiar?</legend>
+        <div class="opts">
+          <button type="button" class="op" aria-pressed="false" data-v="Festival aéreo">Festival aéreo</button>
+          <button type="button" class="op" aria-pressed="false" data-v="Avión particular">Avión particular</button>
+          <button type="button" class="op" aria-pressed="false" data-v="Aeroclub / escuela">Aeroclub / escuela</button>
+          <button type="button" class="op" aria-pressed="false" data-v="Prints">Prints<sup>copias impresas</sup></button>
+        </div>
+      </fieldset>
+      <div class="sp" data-s="1" aria-hidden="true">
+        <p class="q">¿Cuándo y dónde?</p>
+        <div class="flds">
+          <label><span>Fecha</span><input type="date" name="d" tabindex="-1"></label>
+          <label><span>Lugar (opcional)</span><input name="l" placeholder="Aeródromo, ciudad..." tabindex="-1"></label>
+        </div>
+        <div class="nav2"><button type="button" class="lk bk" data-go="0" tabindex="-1">← Atrás</button><button type="button" class="lk nx2" data-go="2" tabindex="-1">Siguiente →</button></div>
+      </div>
+      <div class="sp" data-s="2" aria-hidden="true">
+        <p class="q">¿Quién vuela?</p>
+        <div class="flds">
+          <label class="w"><span>Nombre</span><input name="n" autocomplete="name" placeholder="Tu nombre" tabindex="-1"></label>
+          <label class="w"><span>Comentario (opcional)</span><textarea name="m" rows="2" placeholder="Contame la idea, horario, cantidad de aviones..." tabindex="-1"></textarea></label>
+        </div>
+        <div class="nav2"><button type="button" class="lk bk" data-go="1" tabindex="-1">← Atrás</button><button type="submit" class="go" tabindex="-1">Despegar <i aria-hidden="true">✈</i></button></div>
+      </div>
+    </div>
+    <p class="note" role="status"></p>
+  </form>
 </section>
 
 <section class="contact" id="contacto">
@@ -309,6 +386,23 @@ if(fine&&!rm){
 lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>show(cur-1);lb.querySelector('.nx').onclick=()=>show(cur+1);
 lb.addEventListener('click',e=>{if(e.target===lb||e.target===stg)close()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+}
+
+{const sec=document.querySelector('.plan'),f=sec.querySelector('form'),sps=[...f.querySelectorAll('.sp')],ops=[...f.querySelectorAll('.op')],sn=sec.querySelector('.sn'),nt=f.querySelector('.note');let st=0,tipo='';
+ const t=new Date();f.d.min=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ const go=(i,fx=true)=>{st=i;sec.style.setProperty('--st',i);sec.style.setProperty('--pr',(i+1)/3);sn.innerHTML='<b>0'+(i+1)+'</b> / 03';nt.textContent='';nt.classList.remove('e');
+  sps.forEach((p,k)=>{const on=k===i;if(k)p.setAttribute('aria-hidden',!on);else p.toggleAttribute('aria-hidden',!on);p.querySelectorAll('input,textarea,button').forEach(el=>el.tabIndex=on?0:-1)});
+  const first=sps[i].querySelector(i===0?'.op[aria-pressed=true],.op':'input');if(fx)setTimeout(()=>first&&first.focus({preventScroll:true}),i===0?0:450)};
+ ops.forEach(o=>o.addEventListener('click',()=>{tipo=o.dataset.v;ops.forEach(x=>x.setAttribute('aria-pressed',x===o));setTimeout(()=>go(1),420)}));
+ f.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.go;if(i===2&&!f.d.value&&!f.l.value.trim()){}go(i)}));
+ f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(st===1)go(2);else f.requestSubmit()}});
+ f.addEventListener('submit',e=>{e.preventDefault();const n=f.n.value.trim();f.n.classList.remove('bad');
+  if(!tipo){go(0);nt.textContent='Elegí qué vamos a fotografiar.';nt.classList.add('e');return}
+  if(!n){f.n.classList.add('bad');f.n.focus();nt.textContent='Decime tu nombre para la reserva.';nt.classList.add('e');return}
+  const fd=f.d.value?f.d.value.split('-').reverse().join('/'):'a coordinar',l=f.l.value.trim(),m=f.m.value.trim();
+  const L=['Hola Lucas! Quiero reservar una sesión de fotos.','','• Tipo: '+tipo,'• Fecha: '+fd];if(l)L.push('• Lugar: '+l);L.push('• Nombre: '+n);if(m)L.push('• Comentario: '+m);
+  window.open('https://wa.me/5491172856999?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');nt.textContent='Listo, se abrió WhatsApp con tu plan de vuelo.'});
+ go(0,false);
 }
 </script>
 </body>
