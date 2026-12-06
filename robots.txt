@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spotterfly-lucas.vercel.app/sitemap.xml
